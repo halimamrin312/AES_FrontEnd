@@ -13,41 +13,75 @@ This is an Automated Essay Scoring (AES) system developed for SMAN 16 PKU. It al
 
 ### Tech Stack
 
-- **Backend**: Laravel (PHP)
-- **Frontend**: Blade, JavaScript (Vite)
+- **Backend**: Laravel 11+ (PHP)
+- **Frontend**: Blade, JavaScript (Vite), TailwindCSS
 - **Database**: MySQL/PostgreSQL
-- **AI Integration**: Custom scoring engine
 
-### Installation
+---
 
-1.  Clone the repository:
-    ```bash
-    git clone [repository-url]
-    cd frontend_gravity
+### Setup Guide for New Devices
+
+If you are cloning this repository for the first time, follow these steps to get it running:
+
+#### 1. Clone the Repository
+```bash
+git clone https://github.com/halimamrin312/AES_FrontEnd.git
+cd AES_FrontEnd
+```
+
+#### 2. Install Dependencies
+Install both PHP and JavaScript dependencies:
+```bash
+# Install PHP dependencies
+composer install
+
+# Install JS dependencies
+npm install
+```
+
+#### 3. Environment Setup
+Copy the example environment file and generate a unique application key:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+#### 4. Database Configuration
+1.  Create a new database in your local MySQL (e.g., `aes_frontend`).
+2.  Open the `.env` file and update the database settings:
+    ```env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=aes_frontend
+    DB_USERNAME=root
+    DB_PASSWORD=your_password
     ```
-
-2.  Install dependencies:
-    ```bash
-    composer install
-    npm install
-    ```
-
-3.  Configure environment:
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
-
-4.  Run migrations:
+3.  Run migrations to create the tables:
     ```bash
     php artisan migrate
     ```
 
-5.  Start the development server:
-    ```bash
-    php artisan serve
-    npm run dev
-    ```
+#### 5. Storage Link
+Create a symbolic link for the storage folder (required for handling file uploads/downloads):
+```bash
+php artisan storage:link
+```
+
+#### 6. Run the Application
+You need to run both the Laravel server and Vite for the frontend assets:
+
+**Terminal 1 (Laravel):**
+```bash
+php artisan serve
+```
+
+**Terminal 2 (Vite):**
+```bash
+npm run dev
+```
+
+---
 
 ### License
 
