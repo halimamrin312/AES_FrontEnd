@@ -1,4 +1,3 @@
-@props(['terima_title'])
 
 <x-layout title="{{ $terima_title }}">
     <x-sidebar title="{{ $terima_title }}">

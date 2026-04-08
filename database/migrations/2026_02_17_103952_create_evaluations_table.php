@@ -6,27 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('evaluations', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // Evaluation name/title
-            $table->string('ai_answer_file'); // File jawaban yang dinilai AI
-            $table->string('human_reference_file'); // File referensi penilaian manusia
-            $table->integer('total_questions'); // Jumlah soal yang dievaluasi
-            $table->decimal('rmse', 10, 4); // Root Mean Square Error
-            $table->decimal('mae', 10, 4); // Mean Absolute Error
-            $table->json('details')->nullable(); // Detail per soal (JSON)
+            $table->string('name');                   // Nama sesi evaluasi
+            $table->integer('file_count');             // Jumlah file yang dibandingkan (1-5)
+            $table->decimal('rmse_avg', 10, 4);       // Rata-rata RMSE semua pasangan
+            $table->decimal('mae_avg', 10, 4);        // Rata-rata MAE semua pasangan
+            $table->json('pairs');                     // Detail per pasangan file
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('evaluations');

@@ -147,8 +147,7 @@
     </div>
 
     {{-- SCRIPTS --}}
-    <!-- Alpine.js -->
-    <script src="//unpkg.com/alpinejs" defer></script>
+    {{-- Alpine.js loaded via app.js --}}
     <script>
         function examApp() {
             const rawData = @json($rows);

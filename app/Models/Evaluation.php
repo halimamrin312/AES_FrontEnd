@@ -8,17 +8,17 @@ class Evaluation extends Model
 {
     protected $fillable = [
         'name',
-        'ai_answer_file',
-        'human_reference_file',
-        'total_questions',
-        'rmse',
-        'mae',
-        'details'
+        'file_count',
+        'rmse_avg',
+        'mae_avg',
+        'pairs',
     ];
 
     protected $casts = [
-        'details' => 'array',
-        'rmse' => 'decimal:4',
-        'mae' => 'decimal:4',
+        'pairs'      => 'array',
+        'rmse_avg'   => 'decimal:4',
+        'mae_avg'    => 'decimal:4',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

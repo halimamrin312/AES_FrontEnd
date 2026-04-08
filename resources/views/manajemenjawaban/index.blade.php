@@ -144,6 +144,7 @@
                                         <th class="w-20 text-left">Bobot</th>
                                         <th class="w-1/3 text-left">Jawaban</th>
                                         <th class="w-24 text-left">Skor</th>
+                                        <th class="w-24 text-left">Alasan</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -164,6 +165,7 @@
                                                     <span class="badge badge-ghost">-</span>
                                                 @endif
                                             </td>
+                                             <td class="py-4 text-sm text-left align-top">{{ $row['Alasan'] ?? '-' }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
